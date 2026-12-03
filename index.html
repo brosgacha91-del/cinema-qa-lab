@@ -50,6 +50,13 @@
         return;
       }
 
+      if (!Number.isInteger(count) || count <= 0) {
+        receipt.style.background = "#fee2e2";
+        receipt.style.color = "#991b1b";
+        receipt.textContent = "Количество билетов должно быть положительным числом.";
+        return;
+      }
+
       const pricePerTicket = type === "vip" ? 300 : 1500;
       const total = pricePerTicket * count;
 
